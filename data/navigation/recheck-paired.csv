@@ -1,0 +1,5 @@
+a,b,n,both,gain,loss,common_path_delta_m,common_duration_delta_s
+direct_fdm_geo,grid_fdm_geo,48,31,13,0,-1.171775556379749,2.591612903225806
+direct_constant_geo,grid_constant_geo,48,16,2,12,-0.5587123334407806,6.6525
+grid_constant_geo,grid_fdm_geo,48,18,26,0,0.16361149152119955,-1.5077777777777779
+grid_fdm_geo_no_risk,grid_fdm_geo,48,44,0,0,-0.019039663401517002,-0.1822727272727273
