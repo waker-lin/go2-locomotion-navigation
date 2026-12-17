@@ -8,6 +8,23 @@
 
 上图为开发场景的两倍速演示。左侧直接规划在 20 秒超时，右侧引导规划在 17.64 秒到达。[原速视频](docs/media/navigation.mp4) · [同回合轨迹](https://waker-lin.github.io/go2-locomotion-navigation/replay.html?case=recheck/staggered/obstacle/12731/0)
 
+## 六组对照视频
+
+[打开视频展厅](https://waker-lin.github.io/go2-locomotion-navigation/#films) · [在线切换 144 组目标](https://waker-lin.github.io/go2-locomotion-navigation/#cases)
+
+|案例|观察重点|
+|---|---|
+|[01　侧移时，为什么四足始终着地？](docs/media/lateral.mp4)|asym 与 reward 接收相同的 0.25 m/s 侧移命令。观察右侧四条接触带，四足同时着地时，侧移均速几乎为零。|
+|[02　前进时，哪两只脚一起落地？](docs/media/forward.mp4)|前进指令 0.50 m/s。对比左前与右后、右前与左后两组接触带，检查对角支撑的时序。|
+|[03　Critic 多看八个量，有什么变化？](docs/media/critic.mp4)|右侧 contact 在训练时加入四足接触力模和水平速度模，推理时两边 Actor 都只看 45 维观测。|
+|[04　侧推后转过折角](docs/media/bend.mp4)|第 5 秒沿世界 +y 施加 0.5 m/s 速度增量。直接规划停在起点附近，引导规划在 19.84 秒到达。|
+|[05　走得更短，却没能到达](docs/media/slalom.mp4)|右侧路径为 6.52 米，截止时仍距终点 0.54 米。左侧走了 7.76 米，并在时限内到达。|
+|[06　两种路线都可行，哪条更快？](docs/media/mirror.mp4)|低起伏地面上，直接规划用时 12.88 秒，引导规划用时 17.42 秒。几何引导并非总能节省时间。|
+
+前三段用 MuJoCo 在固定机身上重放 Isaac 关节角，色条和速度来自种子 42 的单环境原始记录。后三段为既有独立测试的 XY 轨迹回放。六段均不增加实验样本量。[回放口径与索引](data/replays.md)
+
+![Go2 控制系统架构](docs/media/system.svg)
+
 ## 从关节控制到绕行
 
 - **运控**　50 Hz 的 PPO Actor 接收 45 维观测，输出 12 个关节残差。目标角为默认角加 0.25 倍残差，200 Hz 的 PD 执行跟踪。独立测试覆盖[随机化、地形课程与动作惩罚](docs/media/control-ablations.png)。

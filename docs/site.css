@@ -90,3 +90,11 @@ header figcaption span{order:3;flex-basis:100%}
 footer div{padding:16px 0}
 }
 @media(prefers-reduced-motion:reduce){.cells a{transition:none}}
+
+.films{grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 36px}
+.films figure{display:flex;flex-direction:column}
+.films h3{font-size:17px;line-height:1.45;margin:15px 0 7px}
+.films p{font-size:15px;margin-bottom:8px}
+.films figcaption{margin-top:auto}
+#films>h3{margin:24px 0 12px;font-size:24px}
+@media(max-width:920px){.films{grid-template-columns:1fr}.films figure{max-width:680px;margin:auto}}

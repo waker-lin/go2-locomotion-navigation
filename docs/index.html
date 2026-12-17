@@ -15,11 +15,21 @@
 <div class="tag"><i></i> ISAAC SIM　 /　 QUADRUPED ROBOTICS</div>
 <h1>从速度跟踪到<span>自主绕行</span></h1>
 <p>同一台 Go2、同一套 PPO 步态和动力学预测器。改变局部目标的选取方式，机器人能更可靠地绕开箱体吗？</p>
-<div class="actions"><a class="primary" href="#cases">查看 144 组对照 ↓</a><a href="replay.html?case=recheck/staggered/obstacle/12731/0">打开这组轨迹 ↗</a></div>
+<div class="actions"><a class="primary" href="#films">观看 6 组对照 ↓</a><a href="replay.html?case=recheck/staggered/obstacle/12731/0">打开这组轨迹 ↗</a><a href="#cases">144 组测试 ↓</a></div>
 <figure><video aria-label="左边直接规划超时，右边网格引导后绕行到达" width="1920" height="606" playsinline muted loop controls preload="metadata" poster="media/navigation.jpg" src="media/navigation.mp4"></video>
 <figcaption><strong>交错双箱 · 开发场景</strong><span>左侧直接规划，20 秒超时。右侧用网格选择子目标，17.64 秒到达。</span><a download href="media/navigation.mp4">MP4 ↓</a></figcaption></figure>
 </section></header>
 <main class="wrap">
+<section class="section" id="films"><div class="tag">FIELD NOTES　 /　 06 COMPARISONS</div>
+<h2>同一条指令，两种行为</h2>
+<p>前三段固定机身，用 MuJoCo 重放 Isaac 记录的 12 个关节角。色条表示原日志中接触力超过 1 N 的时刻。速度取自日志，从第 2 秒起累计平均。画面仅展示关节姿态，不能用来判断足地穿透或整体位移。</p>
+<div class="grid films"><figure><video controls playsinline muted preload="none" width="1280" height="720" aria-label="01　侧移时，为什么四足始终着地？" poster="media/lateral.jpg" src="media/lateral.mp4"></video><h3>01　侧移时，为什么四足始终着地？</h3><p>asym 与 reward 接收相同的 0.25 m/s 侧移命令。观察右侧四条接触带，四足同时着地时，侧移均速几乎为零。</p><figcaption><span>平地 · 种子 42 · 单环境</span><a download href="media/lateral.mp4">MP4 ↓</a></figcaption></figure>
+<figure><video controls playsinline muted preload="none" width="1280" height="720" aria-label="02　前进时，哪两只脚一起落地？" poster="media/forward.jpg" src="media/forward.mp4"></video><h3>02　前进时，哪两只脚一起落地？</h3><p>前进指令 0.50 m/s。对比左前与右后、右前与左后两组接触带，检查对角支撑的时序。</p><figcaption><span>平地 · 种子 42 · 单环境</span><a download href="media/forward.mp4">MP4 ↓</a></figcaption></figure>
+<figure><video controls playsinline muted preload="none" width="1280" height="720" aria-label="03　Critic 多看八个量，有什么变化？" poster="media/critic.jpg" src="media/critic.mp4"></video><h3>03　Critic 多看八个量，有什么变化？</h3><p>右侧 contact 在训练时加入四足接触力模和水平速度模，推理时两边 Actor 都只看 45 维观测。</p><figcaption><span>平地 · 种子 42 · 单环境</span><a download href="media/critic.mp4">MP4 ↓</a></figcaption></figure>
+</div><h3>新布局上的三组轨迹</h3><p>左侧直接规划，右侧网格引导。圆圈为 0.5 米目标范围，轨迹点每 0.2 秒更新，底部显示该回合最终结果。点击轨迹链接可切换策略并逐帧复查。</p><div class="grid films"><figure><video controls playsinline muted preload="none" width="1280" height="720" aria-label="04　侧推后转过折角" poster="media/bend.jpg" src="media/bend.mp4"></video><h3>04　侧推后转过折角</h3><p>第 5 秒沿世界 +y 施加 0.5 m/s 速度增量。直接规划停在起点附近，引导规划在 19.84 秒到达。</p><figcaption><a href="replay.html?case=unseen/bend/push/13603/0">交互复盘 ↗</a><a download href="media/bend.mp4">MP4 ↓</a></figcaption></figure>
+<figure><video controls playsinline muted preload="none" width="1280" height="720" aria-label="05　走得更短，却没能到达" poster="media/slalom.jpg" src="media/slalom.mp4"></video><h3>05　走得更短，却没能到达</h3><p>右侧路径为 6.52 米，截止时仍距终点 0.54 米。左侧走了 7.76 米，并在时限内到达。</p><figcaption><a href="replay.html?case=unseen/slalom/obstacle/13601/1">交互复盘 ↗</a><a download href="media/slalom.mp4">MP4 ↓</a></figcaption></figure>
+<figure><video controls playsinline muted preload="none" width="1280" height="720" aria-label="06　两种路线都可行，哪条更快？" poster="media/mirror.jpg" src="media/mirror.mp4"></video><h3>06　两种路线都可行，哪条更快？</h3><p>低起伏地面上，直接规划用时 12.88 秒，引导规划用时 17.42 秒。几何引导并非总能节省时间。</p><figcaption><a href="replay.html?case=unseen/mirror/rough/13602/2">交互复盘 ↗</a><a download href="media/mirror.mp4">MP4 ↓</a></figcaption></figure>
+</div><h3>如何从目标点得到关节力矩？</h3><a href="media/system.svg"><img alt="地形射线和本体历史输入预测器，MPPI 每秒重规划十次，Actor 每秒输出五十次关节目标，PD 每秒执行两百次" src="media/system.svg"></a></section>
 <section class="section" id="cases">
 <div class="tag">01　 /　 HELD-OUT LAYOUTS</div>
 <h2>少了 62 次停滞，为什么只多到达 1 次？</h2>
