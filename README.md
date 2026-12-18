@@ -8,6 +8,14 @@
 
 上图为开发场景的两倍速演示。左侧直接规划在 20 秒超时，右侧引导规划在 17.64 秒到达。[原速视频](docs/media/navigation.mp4) · [同回合轨迹](https://waker-lin.github.io/go2-locomotion-navigation/replay.html?case=recheck/staggered/obstacle/12731/0)
 
+## 上阶专项训练的新结果
+
+[查看完整实验与退化分析](docs/ascent.md) · [实际仿真视频](docs/media/ascent.mp4) · [逐时刻轨迹](data/ascent/tracks.csv)
+
+![上阶专项对照](docs/media/ascent.jpg)
+
+修正训练朝向与实际指令生成后，两个种子各微调 400 次 PPO 更新。在同一 4 cm 阶梯起点、0.5 m/s 前进指令下，原策略 12 秒前进 0.55 米，两个专项策略分别前进 5.19、4.99 米并走上平台。平地侧移和转向显著退化，因此未替换导航控制器。该上阶检查每模型一个起点，尚未估计通过率。
+
 ## 六组对照视频
 
 [打开视频展厅](https://waker-lin.github.io/go2-locomotion-navigation/#films) · [在线切换 144 组目标](https://waker-lin.github.io/go2-locomotion-navigation/#cases)

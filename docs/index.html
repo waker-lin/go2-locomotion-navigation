@@ -20,6 +20,12 @@
 <figcaption><strong>交错双箱 · 开发场景</strong><span>左侧直接规划，20 秒超时。右侧用网格选择子目标，17.64 秒到达。</span><a download href="media/navigation.mp4">MP4 ↓</a></figcaption></figure>
 </section></header>
 <main class="wrap">
+<section class="section" id="ascent"><div class="tag">NEW EXPERIMENT　 /　 PPO FINE-TUNING</div>
+<h2>走上了台阶，也丢掉了侧移能力</h2>
+<p>两个种子各做 400 次专项微调。同一上阶起点，12 秒前进距离从原策略的 0.55 米变为 5.19 和 4.99 米。平地侧移与转向误差同时增大，因此保留原导航策略。上阶对照目前每模型只有一个评估起点。</p>
+<figure style="margin-top:24px"><video controls playsinline muted preload="none" width="1440" height="400" poster="media/ascent.jpg" src="media/ascent.mp4" aria-label="原策略与两个上阶专项策略的实际仿真对照"></video><figcaption>原策略 / 训练种子1801 / 训练种子1802 · 每幅为单环境实录 <a href="https://github.com/waker-lin/go2-locomotion-navigation/blob/main/docs/ascent.md">实验与退化分析 ↗</a></figcaption></figure>
+</section>
+
 <section class="section" id="films"><div class="tag">FIELD NOTES　 /　 06 COMPARISONS</div>
 <h2>同一条指令，两种行为</h2>
 <p>前三段固定机身，用 MuJoCo 重放 Isaac 记录的 12 个关节角。色条表示原日志中接触力超过 1 N 的时刻。速度取自日志，从第 2 秒起累计平均。画面仅展示关节姿态，不能用来判断足地穿透或整体位移。</p>
