@@ -1,8 +1,16 @@
 # Go2 四足强化学习运控与局部导航
 
-[在线演示](https://waker-lin.github.io/go2-locomotion-navigation/) · [交互轨迹回放](https://waker-lin.github.io/go2-locomotion-navigation/replay.html) · [运控视频](docs/media/locomotion.mp4) · [算法实现](src/README.md)
+[▶ 完整视频 · 2 分 20 秒](https://waker-lin.github.io/go2-locomotion-navigation/Demo.html) · [双障碍绕行 · 01:06](https://waker-lin.github.io/go2-locomotion-navigation/Go2.mp4#t=66,83.7) · [在线演示](https://waker-lin.github.io/go2-locomotion-navigation/) · [交互轨迹回放](https://waker-lin.github.io/go2-locomotion-navigation/replay.html) · [运控视频](docs/media/locomotion.mp4) · [算法实现](src/README.md)
 
-**Unitree Go2 in Isaac Sim** · PPO locomotion, gait and critic ablations, forward dynamics and MPPI planning. Explore 1,008 simulated episodes and reproduce the reported metrics offline.
+我在 Isaac Lab 中用 PPO 训练 Go2 跟踪速度指令，再把学到的步态策略接入 FDM–MPPI 局部规划器。项目围绕两个问题展开：如何让四足机器人走得更稳，同时保留侧移能力？遇到障碍时，规划器怎样引导它绕行到达？
+
+## 我做了哪些实验
+
+| 方向 | 实现与验证 | 关键结果 |
+|---|---|---|
+| [强化学习与运控](docs/media/ppo-training.png) | 50 Hz Actor 将 45 维观测映射到 12 个关节残差，200 Hz PD 跟踪目标角。固定 Actor 输入，对比 Critic 的接触信息和奖励设计 | 8 个微调分支，每个分支 2 个随机种子，分别更新 200 次 |
+| [步态与奖励消融](docs/media/gait_contact.png) | 加入对角接触奖励和承重足滑移惩罚，分别检查前进和侧移表现 | 前进时对角双支撑占比从 49.9% 升至 55.8%，侧移 RMSE 从 0.1808 增至 0.2209 m/s |
+| [动力学预测与导航](https://waker-lin.github.io/go2-locomotion-navigation/replay.html) | FDM 预测候选速度指令下的运动和失败概率，MPPI 滚动选取指令。固定底层控制器，对比直接规划和网格子目标引导 | 144 组留出测试中，直接规划到达 75 次，网格引导到达 76 次。下方成功案例展示局部改进，整体增益有限 |
 
 [![Go2 直接规划与网格引导对照](docs/media/navigation.webp)](docs/media/navigation.mp4)
 
